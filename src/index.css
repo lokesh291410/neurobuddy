@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, 'Noto Sans Devanagari', sans-serif;
+}
+
+@layer base {
+  body { @apply bg-[#eef4f3] text-slate-800 antialiased; }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-teal-700; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-teal-800 px-5 py-2.5 font-semibold text-white transition-colors hover:bg-teal-900 disabled:opacity-50; }
+  .btn-quiet { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50; }
+  .field { @apply mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base; }
+  .panel { @apply rounded-2xl border border-slate-200 bg-white p-5 sm:p-6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+@media print {
+  body { background: white; }
+  .no-print { display: none !important; }
+}
